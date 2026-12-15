@@ -15,49 +15,21 @@ Most 3D nature is made to look good from one camera angle. I am trying to work f
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/icons/simulation-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/icons/simulation-light.svg" />
-          <img alt="" src="assets/icons/simulation-light.svg" width="38" height="38" />
-        </picture>
-      </p>
-      <p><strong>Nature simulation and WebGPU rendering</strong></p>
+      <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/simulation-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/simulation-light.svg" /><img alt="" src="assets/icons/simulation-light.svg" width="28" height="28" align="absmiddle" /></picture>&nbsp;&nbsp;<strong>Nature simulation and WebGPU rendering</strong></p>
       <p>Real sites at real dates and times: climate and station weather, soil water and snowpack, physically based sky and clouds, and trees and grasses that grow, compete for light, follow local seasons, and move in the wind.</p>
     </td>
     <td width="50%" valign="top">
-      <p>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/icons/botany-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/icons/botany-light.svg" />
-          <img alt="" src="assets/icons/botany-light.svg" width="38" height="38" />
-        </picture>
-      </p>
-      <p><strong>Botanical data and plant growth</strong></p>
+      <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/botany-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/botany-light.svg" /><img alt="" src="assets/icons/botany-light.svg" width="28" height="28" align="absmiddle" /></picture>&nbsp;&nbsp;<strong>Botanical data and plant growth</strong></p>
       <p>Turning herbarium sheets, bark and field photos, and measured growth data into species records and portable 3D plant geometry. Measured traits, rough estimates, and missing data stay separate, and every source file keeps its licence and credit from the start.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/icons/applications-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/icons/applications-light.svg" />
-          <img alt="" src="assets/icons/applications-light.svg" width="38" height="38" />
-        </picture>
-      </p>
-      <p><strong>Apps for real sites</strong></p>
+      <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/applications-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/applications-light.svg" /><img alt="" src="assets/icons/applications-light.svg" width="28" height="28" align="absmiddle" /></picture>&nbsp;&nbsp;<strong>Apps for real sites</strong></p>
       <p>Browser tools built on the simulation and species data: exploring real species alongside the specimens behind a 3D model, seeing how a landscape planting matures over 5, 15, or 30 years, and checking how growing trees change sun and shade on solar or wind sites.</p>
     </td>
     <td width="50%" valign="top">
-      <p>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/icons/ai-workflow-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/icons/ai-workflow-light.svg" />
-          <img alt="" src="assets/icons/ai-workflow-light.svg" width="38" height="38" />
-        </picture>
-      </p>
-      <p><strong>Tools and building with AI</strong></p>
+      <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ai-workflow-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/ai-workflow-light.svg" /><img alt="" src="assets/icons/ai-workflow-light.svg" width="28" height="28" align="absmiddle" /></picture>&nbsp;&nbsp;<strong>Tools and building with AI</strong></p>
       <p>Agents handle much of the coding, research, and data processing across machines, using custom tools for coordination, asset tracking, and automated checks. Some of these tools are built to stand on their own and will sometimes be released as open software. For repetitive review work like screening photos or leaf cutouts, I train small models on my own decisions and only use them once they match my review on fresh tests.</p>
     </td>
   </tr>
