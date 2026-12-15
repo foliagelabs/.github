@@ -104,4 +104,4 @@ Plant geometry is generated from species data on its own, so an app can inspect 
 
 > **Status:** Everything is currently in private development. Some of the tools built along the way will likely be released as open software when they are ready, and a devlog about how things are built is on the way.
 >
-> **Looking for help:** Right now this is a solo project, and there is plenty of interesting work across WebGPU graphics, simulation, botany and species data, web apps, and AI agent tooling. If any of this sounds like something you want to work on together, feel free to get in touch.
+> **Looking for help:** Right now this is a solo project, and there is plenty of interesting work across WebGPU graphics, simulation, botany and species data, web apps, and AI agent tooling. If any of this sounds like something you want to work on together, reach out at [hello@foliagelabs.dev](mailto:hello@foliagelabs.dev).
