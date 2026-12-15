@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-Foliage Labs is an independent software project for simulating real places and how their plants grow over decades, live in a web browser. Despite the name, it is not a university group or a traditional research lab. Right now it is just one person building with AI across engineering, data, and graphics, and I am looking for people who want to help.
+Foliage Labs is an independent software organization simulating real places and how their plants grow over decades, live in a web browser. Despite the name, it is not a university group or a traditional research lab. Right now it is just one person building with AI across engineering, data, and graphics, and I am looking for people who want to help.
 
 Most 3D nature is made to look good from one camera angle. I am trying to work from the other end: real weather and climate records, soil water, elevation, sun paths, herbarium sheets, field photos, and measured plant traits. When a render disagrees with a photograph of the real place, the photograph wins, and the goal is to fix the underlying simulation instead of tweaking the look to hide the gap.
 
@@ -104,4 +104,4 @@ Plant geometry is generated from species data on its own, so an app can inspect 
 
 > **Status:** Everything is currently in private development. Some of the tools built along the way will likely be released as open software when they are ready, and a devlog about how things are built is on the way.
 >
-> **Looking for help:** Right now this is a solo project, and there is plenty of interesting work across WebGPU graphics, simulation, botany and species data, web apps, and AI agent tooling. If any of this sounds like something you want to work on together, reach out at [hello@foliagelabs.dev](mailto:hello@foliagelabs.dev).
+> **Looking for help:** There is plenty of interesting work across WebGPU graphics, simulation, botany and species data, web apps, and AI agent tooling. If any of this sounds like something you want to work on together, reach out at [hello@foliagelabs.dev](mailto:hello@foliagelabs.dev).
