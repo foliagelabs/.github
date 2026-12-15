@@ -89,6 +89,18 @@ Plant geometry is generated from species data on its own, so an app can inspect 
   <tr>
     <td width="46" align="center" valign="middle">
       <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/tools-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/icons/tools-light.svg" />
+        <img alt="" src="assets/icons/tools-light.svg" width="28" height="28" />
+      </picture>
+    </td>
+    <td valign="top">
+      <strong>Use existing tools first, build when nothing fits.</strong> I rely on open-source libraries, simulators, and public datasets wherever they do the job, and build new tools only when existing ones fall short on the actual problem. When a new tool turns out useful on its own, it may get released as open software.
+    </td>
+  </tr>
+  <tr>
+    <td width="46" align="center" valign="middle">
+      <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/icons/models-dark.svg" />
         <source media="(prefers-color-scheme: light)" srcset="assets/icons/models-light.svg" />
         <img alt="" src="assets/icons/models-light.svg" width="28" height="28" />
