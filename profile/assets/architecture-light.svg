@@ -114,5 +114,5 @@
   <!-- Quiet bottom rule matching hero banner -->
   <line x1="44" y1="326" x2="1156" y2="326" stroke="#121E2C" stroke-opacity="0.12" stroke-width="1"/>
   <text x="44" y="352" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.0">LICENCES &amp; CREDITS ATTACHED AT INTAKE</text>
-  <text x="1156" y="352" text-anchor="end" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.0">AI AGENTS &amp; MODELS TRAINED ON OUR DECISIONS</text>
+  <text x="1156" y="352" text-anchor="end" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.0">AI AGENTS &amp; MODELS TRAINED ON REVIEW DECISIONS</text>
 </svg>
