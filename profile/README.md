@@ -57,8 +57,8 @@ Most 3D nature is made to look good from one camera angle. I am trying to work f
           <img alt="" src="assets/icons/ai-workflow-light.svg" width="38" height="38" />
         </picture>
       </p>
-      <p><strong>Building with AI across the stack</strong></p>
-      <p>Agents do much of the coding, research, and data processing across machines, backed by custom tools for coordination and automated checks. For repetitive review work, like screening reference photos or checking leaf cutouts, I train small models on my own decisions and only use them once they match my review on fresh test sets.</p>
+      <p><strong>Tools and building with AI</strong></p>
+      <p>Agents handle much of the coding, research, and data processing across machines, using custom tools for coordination, asset tracking, and automated checks. Some of these tools are built to stand on their own and will sometimes be released as open software. For repetitive review work like screening photos or leaf cutouts, I train small models on my own decisions and only use them once they match my review on fresh tests.</p>
     </td>
   </tr>
 </table>
@@ -130,6 +130,6 @@ Plant geometry is generated from species data on its own, so an app can inspect 
 
 ---
 
-> **Status:** Everything is still private while I build it out, and I have not yet decided what to open up or when. A devlog about how it is built is on the way.
+> **Status:** Everything is currently in private development. Some of the tools built along the way will likely be released as open software when they are ready, and a devlog about how things are built is on the way.
 >
 > **Looking for help:** Right now this is a solo project, and there is plenty of interesting work across WebGPU graphics, simulation, botany and species data, web apps, and AI agent tooling. If any of this sounds like something you want to work on together, feel free to get in touch.
