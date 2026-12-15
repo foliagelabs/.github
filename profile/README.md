@@ -2,15 +2,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-    <img alt="Foliage Labs: real places, and how their plants grow over decades. Built from real specimens, checked against photographs, with AI at every step." src="assets/hero-light.svg" width="100%" />
+    <img alt="Foliage Labs: real environments, simulated from measured data and rendered live in the browser." src="assets/hero-light.svg" width="100%" />
   </picture>
 </p>
 
-A small team that builds with AI at every step. We simulate real places and how their plants grow over decades. Our renderer has to match photographs of those places, not just look plausible. And we're building a library of real species from real specimens: leaves cut from herbarium sheets, bark from field photos, measured traits from botanical data.
+Foliage Labs builds software for simulating real places and how their plants grow over decades, running live in a web browser.
 
-We're a small team, and we can take this on because AI runs through every step of how we work. That means more than AI writing code. Agents do much of the engineering, research and data processing. Some jobs need the same judgement thousands of times, like choosing reference photos or checking each leaf cut from a herbarium sheet. For those we train our own models on our own decisions, and a model takes over only once it does the job as well as we do. Every failure becomes a rule or a check, so we can move fast without cutting corners.
+Most digital nature is built to look plausible from a single camera angle. We start from the other end: weather and climate records, soil water, elevation, sun geometry, herbarium specimens, field photography, and measured botanical traits. When a simulated scene disagrees with a photograph of the real place, the photograph wins, and we fix the underlying model instead of tweaking the render to hide the gap.
 
-## What we're building
+## What we work on
 
 <table>
   <tr>
@@ -22,8 +22,8 @@ We're a small team, and we can take this on because AI runs through every step o
           <img alt="" src="assets/icons/simulation-light.svg" width="38" height="38" />
         </picture>
       </p>
-      <p><strong>Real-world nature simulation</strong></p>
-      <p>Real places, at real dates and times, simulated over decades and rendered live in the browser on WebGPU: weather from climate records, soil water and snowpack, physically based sky and clouds, and trees and grass that grow, compete for light, change with the seasons and break in storms.</p>
+      <p><strong>Nature simulation and WebGPU rendering</strong></p>
+      <p>Simulating real sites at real dates and times: station-adjusted climate and daily weather, two-layer soil water and snowpack, spectral sky and volumetric clouds, and stands of trees and grasses that grow, compete for light, follow local seasons, and respond to wind.</p>
     </td>
     <td width="50%" valign="top">
       <p>
@@ -34,7 +34,7 @@ We're a small team, and we can take this on because AI runs through every step o
         </picture>
       </p>
       <p><strong>Botanical data and plant growth</strong></p>
-      <p>Real species built from herbarium sheets, field photos and measured botanical data. We keep measurements separate from estimates, keep licences and credits attached to every file, and grow each species into portable 3D plant geometry.</p>
+      <p>Turning herbarium sheets, bark and field photos, and measured allometry into versioned species records and portable 3D plant geometry. Measured traits, estimates, and missing data stay separate, and every source file carries its licence, credit, and lineage from intake.</p>
     </td>
   </tr>
   <tr>
@@ -46,8 +46,8 @@ We're a small team, and we can take this on because AI runs through every step o
           <img alt="" src="assets/icons/applications-light.svg" width="38" height="38" />
         </picture>
       </p>
-      <p><strong>Apps built on real sites</strong></p>
-      <p>Tools that use the simulation and species library: exploring real species and the specimens behind them, planning a landscape to see decades of growth before anything is planted, and checking solar or wind sites where growing trees change the shade over time.</p>
+      <p><strong>Applications on real sites</strong></p>
+      <p>Browser tools built on the simulation and species data: exploring real species alongside the specimens behind a 3D model, testing how a landscape planting matures over 5, 15, or 30 years, and studying how growing canopies change sun and shade on solar or wind sites.</p>
     </td>
     <td width="50%" valign="top">
       <p>
@@ -57,8 +57,8 @@ We're a small team, and we can take this on because AI runs through every step o
           <img alt="" src="assets/icons/ai-workflow-light.svg" width="38" height="38" />
         </picture>
       </p>
-      <p><strong>Tools for working with AI</strong></p>
-      <p>The internal systems a small team needs to work with many agents across machines: keeping track of source licences and credits, running automated checks, coordinating work across repos, and training our own models on repeated human decisions.</p>
+      <p><strong>AI-assisted engineering and review</strong></p>
+      <p>Agents handle much of our engineering, research, and data processing across machines, supported by internal coordination and verification tools. For review work that repeats thousands of times, like screening reference photos or checking leaf cutouts, we train small models on our own decisions and use them only once they match our review on held-out tests.</p>
     </td>
   </tr>
 </table>
@@ -73,27 +73,11 @@ We're a small team, and we can take this on because AI runs through every step o
   </picture>
 </p>
 
-Source files carry their licence and credit from intake. Plant geometry grows from species data on its own, so an app can use it with or without the full site simulator. Rendered scenes are compared against real photographs of the same places and conditions.
-
-## What we're aiming for
-
-We want to build the most realistic real-time simulation of the natural world that runs in any browser: real places, at real dates and times, growing as they actually would. We want real places and real plants within reach of anyone doing research, teaching or design. And we want the simulation to carry better real-time software apps than the web has seen so far, starting with our own.
+Plant geometry is generated from species data independently of any renderer, so an application can inspect individual plants without running a full site simulation.
 
 ## How we work
 
 <table>
-  <tr>
-    <td width="46" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/quality-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="assets/icons/quality-light.svg" />
-        <img alt="" src="assets/icons/quality-light.svg" width="28" height="28" />
-      </picture>
-    </td>
-    <td valign="top">
-      <strong>Quality comes before speed.</strong> We would rather ship one thing that holds up than ten that almost do.
-    </td>
-  </tr>
   <tr>
     <td width="46" align="center" valign="middle">
       <picture>
@@ -103,7 +87,7 @@ We want to build the most realistic real-time simulation of the natural world th
       </picture>
     </td>
     <td valign="top">
-      <strong>Reality is the judge.</strong> When a render and a photograph disagree, the photograph wins, and we find out which part of the simulation is wrong instead of tuning until it looks right.
+      <strong>Simulation before appearance.</strong> When a render looks wrong next to a photograph, we trace the cause back to weather, soil, light, or growth parameters instead of patching a shader to make one frame look good.
     </td>
   </tr>
   <tr>
@@ -115,19 +99,7 @@ We want to build the most realistic real-time simulation of the natural world th
       </picture>
     </td>
     <td valign="top">
-      <strong>Show what is still wrong.</strong> We keep measured facts separate from estimates and missing data. When we show work in progress, we show it issues and all, and say what is still wrong next to it.
-    </td>
-  </tr>
-  <tr>
-    <td width="46" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/models-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="assets/icons/models-light.svg" />
-        <img alt="" src="assets/icons/models-light.svg" width="28" height="28" />
-      </picture>
-    </td>
-    <td valign="top">
-      <strong>We use AI fully and openly.</strong> AI runs through every step of how we work, and we say so. Every mistake teaches us something, and we turn it into a better way of working rather than a one-off fix.
+      <strong>Measured facts separate from estimates.</strong> Species records distinguish direct measurements, cited proxies, and missing data. When we share work in progress, we note what is still wrong or unverified alongside it.
     </td>
   </tr>
   <tr>
@@ -139,11 +111,23 @@ We want to build the most realistic real-time simulation of the natural world th
       </picture>
     </td>
     <td valign="top">
-      <strong>Credit where it's due.</strong> Our work stands on photographers, botanists, herbaria and open-data projects. We check every licence, credit the people behind each source, and ask whenever a licence doesn't cover what we need.
+      <strong>Provenance and licences at intake.</strong> Our work depends on photographers, botanists, herbaria, and open datasets. Every file is tracked with its licence, credit, and allowed uses, and we ask before using material outside its terms.
+    </td>
+  </tr>
+  <tr>
+    <td width="46" align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/models-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="assets/icons/models-light.svg" />
+        <img alt="" src="assets/icons/models-light.svg" width="28" height="28" />
+      </picture>
+    </td>
+    <td valign="top">
+      <strong>Failures become checks.</strong> We use AI openly across the stack. When a mistake slips past review, we turn it into an automated check, rule, or test so the same failure does not repeat.
     </td>
   </tr>
 </table>
 
 ---
 
-> **Status:** Everything is still private while we work on it. We haven't decided what to make public or when. A devlog about how we build it is on the way.
+> **Status:** Everything is currently in private development. We have not yet decided what to publish or when; a devlog will follow once more of the work is ready to share.
