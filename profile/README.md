@@ -69,7 +69,7 @@ We can take this on as a small team because AI runs through every step of how we
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg" />
-    <img alt="System flow: Real-World Evidence flows to Botany and Plant Growth, then to World Simulation on WebGPU, and on to Domain Applications, with a photograph verification loop back to the simulation and a shared foundation of Provenance and Licensing, AI-Native Engineering, and Human-Judged Models." src="assets/architecture-light.svg" width="100%" />
+    <img alt="Architecture schematic: specimens and traits feed calibrated species and 3D plant growth, which serves both standalone species exploration and real-time WebGPU site simulation alongside climate and terrain data, driving real-site applications and checked against real photographs." src="assets/architecture-light.svg" width="100%" />
   </picture>
 </p>
 

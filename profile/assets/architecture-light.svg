@@ -1,174 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 392" width="1200" height="392" role="img" aria-labelledby="arch-title-l arch-desc-l">
-  <title id="arch-title-l">Foliage Labs system flow</title>
-  <desc id="arch-desc-l">Four stages from real-world botanical and climate evidence to botanical data and plant growth, real-time WebGPU world simulation, and domain applications, with a photograph verification loop and a shared foundation of provenance, AI-native engineering, and human-judged models.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 376" width="1200" height="376" role="img" aria-labelledby="arch-title-l arch-desc-l">
+  <title id="arch-title-l">Foliage Labs system architecture</title>
+  <desc id="arch-desc-l">Schematic showing how specimens and traits flow into calibrated species and 3D plant growth, feeding both standalone species exploration and real-time WebGPU site simulation alongside climate and terrain data, which in turn drives real-site applications and is checked against real photographs.</desc>
   <defs>
     <linearGradient id="arch-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F6F9FB"/>
+      <stop offset="0%" stop-color="#F5F8FA"/>
       <stop offset="100%" stop-color="#EEF3EC"/>
     </linearGradient>
-    <marker id="arrow-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#46566B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arr-l" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#46566B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arrow-amber-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#9A5B14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arr-green-l" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#2F5A1F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <clipPath id="stage-clip-l">
-      <rect x="0" y="0" width="254" height="194" rx="10"/>
-    </clipPath>
+    <marker id="arr-amber-l" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#8C5314" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
   </defs>
 
-  <!-- Outer frame -->
-  <rect x="1" y="1" width="1198" height="390" rx="14" fill="url(#arch-bg-l)" stroke="#C9D3DD" stroke-width="1.2"/>
+  <!-- Outer frame matching hero card -->
+  <rect x="1" y="1" width="1198" height="374" rx="14" fill="url(#arch-bg-l)" stroke="#C5D1DD" stroke-width="1.2"/>
 
-  <!-- Top bar -->
-  <text x="32" y="34" fill="#2F5A1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6">SYSTEM FLOW</text>
-  <text x="1168" y="34" text-anchor="end" fill="#59697C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.1">EVIDENCE  →  PLANTS  →  SIMULATION  →  APPLICATIONS</text>
+  <!-- Subtle architectural header bar -->
+  <text x="44" y="34" fill="#2F5A1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6">HOW DATA MOVES</text>
+  <text x="1156" y="34" text-anchor="end" fill="#59697C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.1">REAL DATA  ·  CALIBRATED GROWTH  ·  SITE SIMULATION</text>
+  <line x1="44" y1="48" x2="1156" y2="48" stroke="#121E2C" stroke-opacity="0.11" stroke-width="1"/>
 
-  <!-- STAGE 01: Real-World Evidence -->
-  <g transform="translate(32, 52)">
-    <rect x="0" y="0" width="254" height="194" rx="10" fill="#FFFFFF" stroke="#D2C8BB" stroke-width="1.2"/>
-    <g clip-path="url(#stage-clip-l)"><rect x="0" y="0" width="254" height="4.5" fill="#8A6B46"/></g>
-    <!-- Badge & Step -->
-    <rect x="16" y="18" width="28" height="28" rx="7" fill="#F4EFE7" stroke="#DFD5C7" stroke-width="1"/>
-    <g transform="translate(21, 23)" fill="none" stroke="#6E563B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="1" y="2" width="16" height="14" rx="2"/>
-      <path d="M 5 13 C 6 8, 10 5, 14 5 C 14 9, 11 13, 5 13 Z"/>
-      <path d="M 5 13 L 10 8"/>
-    </g>
-    <text x="54" y="29" fill="#7D6242" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">01 · INPUTS</text>
-    <text x="54" y="47" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Real-World Evidence</text>
-    <line x1="16" y1="62" x2="238" y2="62" stroke="#E8E1D7" stroke-width="1"/>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#2A3A4D">
-      <circle cx="22" cy="84" r="2.5" fill="#8A6B46"/>
-      <text x="34" y="88">Herbarium sheets &amp; leaf cutouts</text>
-      <circle cx="22" cy="112" r="2.5" fill="#8A6B46"/>
-      <text x="34" y="116">Field &amp; bark reference photos</text>
-      <circle cx="22" cy="140" r="2.5" fill="#8A6B46"/>
-      <text x="34" y="144">Climate, soil &amp; terrain records</text>
-      <circle cx="22" cy="168" r="2.5" fill="#8A6B46"/>
-      <text x="34" y="172">Licences &amp; credits locked at intake</text>
-    </g>
+  <!-- Column index labels -->
+  <g fill="#59697C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.3">
+    <text x="44" y="76">01  SOURCES</text>
+    <text x="324" y="76">02  PLANTS</text>
+    <text x="614" y="76">03  SIMULATION</text>
+    <text x="924" y="76">04  APPLICATIONS</text>
   </g>
 
-  <!-- Connector 1 -> 2 -->
-  <line x1="290" y1="149" x2="320" y2="149" stroke="#46566B" stroke-width="1.6" marker-end="url(#arrow-l)"/>
+  <!-- CONNECTION WIRES (drawn cleanly beneath nodes, zero crossings) -->
+  <!-- 1A -> 2 (botanical inputs) -->
+  <line x1="264" y1="138" x2="321" y2="138" stroke="#2F5A1F" stroke-opacity="0.72" stroke-width="1.3" marker-end="url(#arr-green-l)"/>
 
-  <!-- STAGE 02: Botanical Data & Growth -->
-  <g transform="translate(326, 52)">
-    <rect x="0" y="0" width="254" height="194" rx="10" fill="#FFFFFF" stroke="#BCCAB5" stroke-width="1.2"/>
-    <g clip-path="url(#stage-clip-l)"><rect x="0" y="0" width="254" height="4.5" fill="#2F5A1F"/></g>
-    <rect x="16" y="18" width="28" height="28" rx="7" fill="#EAF1E5" stroke="#CBDAC2" stroke-width="1"/>
-    <g transform="translate(21, 23)" fill="none" stroke="#2F5A1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 9 17 L 9 5"/>
-      <path d="M 9 11 C 5 10, 3 7, 3 4"/>
-      <path d="M 9 8 C 13 7, 15 4, 15 2"/>
-      <circle cx="9" cy="3" r="1.5" fill="#2F5A1F"/>
-    </g>
-    <text x="54" y="29" fill="#2F5A1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">02 · SPECIES</text>
-    <text x="54" y="47" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Botany &amp; Plant Growth</text>
-    <line x1="16" y1="62" x2="238" y2="62" stroke="#DCE6D7" stroke-width="1"/>
+  <!-- 2 -> 4A (standalone plant path above Site Simulation) -->
+  <line x1="554" y1="120" x2="921" y2="120" stroke="#2F5A1F" stroke-opacity="0.72" stroke-width="1.3" marker-end="url(#arr-green-l)"/>
+  <text x="739" y="112" text-anchor="middle" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.7">standalone species &amp; 3D models</text>
 
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#2A3A4D">
-      <circle cx="22" cy="84" r="2.5" fill="#2F5A1F"/>
-      <text x="34" y="88">Measured vs. estimated traits</text>
-      <circle cx="22" cy="112" r="2.5" fill="#2F5A1F"/>
-      <text x="34" y="116">Allometry-calibrated growth</text>
-      <circle cx="22" cy="140" r="2.5" fill="#2F5A1F"/>
-      <text x="34" y="144">Seasonal phenology &amp; optics</text>
-      <circle cx="22" cy="168" r="2.5" fill="#2F5A1F"/>
-      <text x="34" y="172">Portable 3D plant geometry</text>
-    </g>
+  <!-- 2 -> 3 (calibrated plant geometry into site simulation) -->
+  <line x1="554" y1="178" x2="611" y2="178" stroke="#2F5A1F" stroke-opacity="0.72" stroke-width="1.3" marker-end="url(#arr-green-l)"/>
+
+  <!-- 1B -> 3 (place & climate bus cleanly underneath Node 2) -->
+  <line x1="264" y1="240" x2="611" y2="240" stroke="#46566B" stroke-opacity="0.7" stroke-width="1.3" marker-end="url(#arr-l)"/>
+  <text x="372" y="232" text-anchor="middle" fill="#59697C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.6">weather · terrain · sun path</text>
+
+  <!-- 3 -> 4B (simulated site into applications) -->
+  <line x1="864" y1="240" x2="921" y2="240" stroke="#46566B" stroke-opacity="0.7" stroke-width="1.3" marker-end="url(#arr-l)"/>
+
+  <!-- Photograph ground-truth feedback (bridges cleanly over y=240 into Species & growth) -->
+  <path d="M 739 278 L 739 304 L 500 304 L 500 245 A 5 5 0 0 1 500 235 L 500 207" fill="none" stroke="#8C5314" stroke-opacity="0.78" stroke-width="1.25" stroke-dasharray="3.5 3.5" marker-end="url(#arr-amber-l)"/>
+  <text x="620" y="297" text-anchor="middle" fill="#7A4710" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5">photograph check — fix the model</text>
+
+  <!-- COLUMN 01: SOURCES -->
+  <!-- 1A: Specimens & traits -->
+  <g transform="translate(44, 96)">
+    <rect x="0" y="0" width="220" height="84" rx="3" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.15"/>
+    <text x="16" y="27" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="650">Specimens &amp; traits</text>
+    <text x="16" y="48" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Herbarium sheets, bark photos,</text>
+    <text x="16" y="66" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">measured botanical data</text>
   </g>
 
-  <!-- Connector 2 -> 3 -->
-  <line x1="584" y1="149" x2="614" y2="149" stroke="#46566B" stroke-width="1.6" marker-end="url(#arrow-l)"/>
-
-  <!-- STAGE 03: World Simulation & Renderer -->
-  <g transform="translate(620, 52)">
-    <rect x="0" y="0" width="254" height="194" rx="10" fill="#FFFFFF" stroke="#B7C8DA" stroke-width="1.2"/>
-    <g clip-path="url(#stage-clip-l)"><rect x="0" y="0" width="254" height="4.5" fill="#3A648C"/></g>
-    <rect x="16" y="18" width="28" height="28" rx="7" fill="#E8F0F8" stroke="#C5D7E8" stroke-width="1"/>
-    <g transform="translate(21, 23)" fill="none" stroke="#3A648C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 1 13 Q 6 8, 10 11 T 17 10"/>
-      <path d="M 3 16 L 15 16"/>
-      <circle cx="13" cy="4.5" r="2.3" fill="#E8A851" stroke="none"/>
-      <path d="M 2 9 Q 8 2, 16 7" stroke-dasharray="2 2" stroke-width="1.1"/>
-    </g>
-    <text x="54" y="29" fill="#3A648C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">03 · ENGINE</text>
-    <text x="54" y="47" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">World Simulation</text>
-    <line x1="16" y1="62" x2="238" y2="62" stroke="#DDE7F1" stroke-width="1"/>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#2A3A4D">
-      <circle cx="22" cy="84" r="2.5" fill="#3A648C"/>
-      <text x="34" y="88">Real places, real dates &amp; times</text>
-      <circle cx="22" cy="112" r="2.5" fill="#3A648C"/>
-      <text x="34" y="116">Weather, soil water &amp; snowpack</text>
-      <circle cx="22" cy="140" r="2.5" fill="#3A648C"/>
-      <text x="34" y="144">Canopy competition &amp; wind</text>
-      <circle cx="22" cy="168" r="2.5" fill="#3A648C"/>
-      <text x="34" y="172">Spectral sky &amp; clouds on WebGPU</text>
-    </g>
+  <!-- 1B: Place & climate -->
+  <g transform="translate(44, 198)">
+    <rect x="0" y="0" width="220" height="80" rx="3" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.15"/>
+    <text x="16" y="27" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="650">Place &amp; climate</text>
+    <text x="16" y="48" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Station weather, soil records,</text>
+    <text x="16" y="66" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">elevation and astronomy</text>
   </g>
 
-  <!-- Connector 3 -> 4 -->
-  <line x1="878" y1="149" x2="908" y2="149" stroke="#46566B" stroke-width="1.6" marker-end="url(#arrow-l)"/>
-
-  <!-- STAGE 04: Applications -->
-  <g transform="translate(914, 52)">
-    <rect x="0" y="0" width="254" height="194" rx="10" fill="#FFFFFF" stroke="#DEC9AE" stroke-width="1.2"/>
-    <g clip-path="url(#stage-clip-l)"><rect x="0" y="0" width="254" height="4.5" fill="#C4812B"/></g>
-    <rect x="16" y="18" width="28" height="28" rx="7" fill="#FBF3E6" stroke="#EBD6B7" stroke-width="1"/>
-    <g transform="translate(21, 23)" fill="none" stroke="#9A5B14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="1.5" y="1.5" width="6" height="6" rx="1.2"/>
-      <rect x="10.5" y="1.5" width="6" height="6" rx="1.2"/>
-      <rect x="1.5" y="10.5" width="6" height="6" rx="1.2"/>
-      <rect x="10.5" y="10.5" width="6" height="6" rx="1.2" fill="#E8A851" fill-opacity="0.35"/>
-    </g>
-    <text x="54" y="29" fill="#9A5B14" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">04 · SOFTWARE</text>
-    <text x="54" y="47" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Domain Applications</text>
-    <line x1="16" y1="62" x2="238" y2="62" stroke="#EFE4D4" stroke-width="1"/>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#2A3A4D">
-      <circle cx="22" cy="84" r="2.5" fill="#C4812B"/>
-      <text x="34" y="88">Interactive species exploration</text>
-      <circle cx="22" cy="112" r="2.5" fill="#C4812B"/>
-      <text x="34" y="116">Landscape design over decades</text>
-      <circle cx="22" cy="140" r="2.5" fill="#C4812B"/>
-      <text x="34" y="144">Solar &amp; wind site shade analysis</text>
-      <circle cx="22" cy="168" r="2.5" fill="#C4812B"/>
-      <text x="34" y="172">Research, teaching &amp; design</text>
-    </g>
+  <!-- COLUMN 02: SPECIES & GROWTH -->
+  <g transform="translate(324, 96)">
+    <rect x="0" y="0" width="230" height="108" rx="3" fill="#F8FBF6" stroke="#2F5A1F" stroke-opacity="0.55" stroke-width="1.25"/>
+    <text x="16" y="28" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Species &amp; growth</text>
+    <line x1="16" y1="39" x2="214" y2="39" stroke="#2F5A1F" stroke-opacity="0.18" stroke-width="1"/>
+    <text x="16" y="59" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Measured vs. estimated traits</text>
+    <text x="16" y="77" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Allometry-calibrated growth</text>
+    <text x="16" y="95" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Portable 3D plant geometry</text>
   </g>
 
-  <!-- Reality Feedback Loop (Stage 03 -> Stage 01) -->
-  <path d="M 747 248 L 747 272 Q 747 280, 739 280 L 167 280 Q 159 280, 159 272 L 159 253"
-        fill="none" stroke="#9A5B14" stroke-opacity="0.72" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow-amber-l)"/>
-  <rect x="242" y="268" width="422" height="24" rx="12" fill="#FBF3E6" stroke="#E4CCA8" stroke-width="1"/>
-  <text x="453" y="284" text-anchor="middle" fill="#7A4710" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.9">PHOTOGRAPHS WIN · DISCREPANCIES FIX THE SIMULATION</text>
-
-  <!-- Shared Foundation Bar -->
-  <g transform="translate(32, 308)">
-    <rect x="0" y="0" width="1136" height="62" rx="10" fill="#E8EEF4" stroke="#C5D2DF" stroke-width="1.2"/>
-    <text x="20" y="24" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.4">SHARED</text>
-    <text x="20" y="40" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Foundation</text>
-
-    <line x1="126" y1="12" x2="126" y2="50" stroke="#C0CEDC" stroke-width="1"/>
-
-    <!-- Pillar 1 -->
-    <text x="148" y="26" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Provenance &amp; Licensing</text>
-    <text x="148" y="45" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Content-addressed assets; credits travel with each source</text>
-
-    <line x1="484" y1="12" x2="484" y2="50" stroke="#C0CEDC" stroke-width="1"/>
-
-    <!-- Pillar 2 -->
-    <text x="506" y="26" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">AI-Native Engineering</text>
-    <text x="506" y="45" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Agents across code, research, curation &amp; coordination</text>
-
-    <line x1="822" y1="12" x2="822" y2="50" stroke="#C0CEDC" stroke-width="1"/>
-
-    <!-- Pillar 3 -->
-    <text x="844" y="26" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Human-Judged Models</text>
-    <text x="844" y="45" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Trained on our decisions; promoted only at parity</text>
+  <!-- COLUMN 03: SITE SIMULATION -->
+  <g transform="translate(614, 144)">
+    <rect x="0" y="0" width="250" height="134" rx="3" fill="#FFFFFF" stroke="#121E2C" stroke-opacity="0.58" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Site simulation</text>
+    <text x="234" y="27" text-anchor="end" fill="#2F5A1F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9">WEBGPU</text>
+    <line x1="16" y1="39" x2="234" y2="39" stroke="#121E2C" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="16" y="59" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Real places, at real dates &amp; times</text>
+    <text x="16" y="78" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Daily weather, soil water &amp; snowpack</text>
+    <text x="16" y="97" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Canopy competition &amp; seasonal change</text>
+    <text x="16" y="116" fill="#2A3A4D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Spectral sky, clouds &amp; direct light</text>
   </g>
+
+  <!-- COLUMN 04: APPLICATIONS -->
+  <!-- 4A: Species exploration -->
+  <g transform="translate(924, 96)">
+    <rect x="0" y="0" width="232" height="84" rx="3" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.15"/>
+    <text x="16" y="27" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="650">Species exploration</text>
+    <text x="16" y="48" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Specimens, field observations,</text>
+    <text x="16" y="66" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">traits and interactive 3D plants</text>
+  </g>
+
+  <!-- 4B: Real-site tools -->
+  <g transform="translate(924, 198)">
+    <rect x="0" y="0" width="232" height="80" rx="3" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.15"/>
+    <text x="16" y="27" fill="#121E2C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="650">Real-site applications</text>
+    <text x="16" y="48" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Landscape design over decades,</text>
+    <text x="16" y="66" fill="#46566B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">solar &amp; wind siting, research</text>
+  </g>
+
+  <!-- Quiet bottom rule matching hero banner -->
+  <line x1="44" y1="326" x2="1156" y2="326" stroke="#121E2C" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="44" y="352" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.0">LICENCES &amp; CREDITS ATTACHED AT INTAKE</text>
+  <text x="1156" y="352" text-anchor="end" fill="#46566B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" letter-spacing="1.0">AI AGENTS &amp; HUMAN-JUDGED MODELS THROUGHOUT</text>
 </svg>
