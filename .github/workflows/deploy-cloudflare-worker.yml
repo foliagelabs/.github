@@ -1,0 +1,134 @@
+# Reusable workflow: build and deploy any Foliage Labs Cloudflare Worker or Pages site
+# using Infisical org secrets.
+name: deploy-cloudflare-worker
+
+on:
+  workflow_call:
+    inputs:
+      worker_dir:
+        description: 'Directory containing wrangler.jsonc / wrangler.toml'
+        required: false
+        type: string
+        default: '.'
+      build_command:
+        description: 'Optional shell command run from the repo root before wrangler deploy'
+        required: false
+        type: string
+        default: ''
+      node_version:
+        description: 'Node.js version'
+        required: false
+        type: string
+        default: '24'
+      pnpm_version:
+        description: 'pnpm version'
+        required: false
+        type: string
+        default: '10.30.2'
+      wrangler_args:
+        description: 'Optional extra arguments passed to `npx wrangler deploy`'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      INFISICAL_CLIENT_ID:
+        description: 'Infisical Universal Auth client ID (read-only machine identity)'
+        required: true
+      INFISICAL_CLIENT_SECRET:
+        description: 'Infisical Universal Auth client secret'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker-${{ github.repository }}-${{ inputs.worker_dir }}-${{ inputs.wrangler_args }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Infisical CLI (v0.46.1, SHA-256 verified)
+        run: |
+          set -euo pipefail
+          VERSION="0.46.1"
+          SHA256="375dc2128b547196cddd5559f3d44bf6de9a1f61ec351bd32e96c898eafba440"
+          ARCHIVE="$RUNNER_TEMP/cli_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$ARCHIVE" "https://github.com/Infisical/cli/releases/download/v${VERSION}/cli_${VERSION}_linux_amd64.tar.gz"
+          echo "${SHA256}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP/bin" infisical
+          chmod +x "$RUNNER_TEMP/bin/infisical"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/infisical" --version
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ inputs.pnpm_version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node_version }}
+
+      - name: Install dependencies (if lockfile present)
+        env:
+          WORKER_DIR: ${{ inputs.worker_dir }}
+        run: |
+          set -euo pipefail
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          elif [ -f "${WORKER_DIR}/pnpm-lock.yaml" ]; then
+            pnpm --dir "${WORKER_DIR}" install --frozen-lockfile
+          elif [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f "${WORKER_DIR}/package-lock.json" ]; then
+            npm --prefix "${WORKER_DIR}" ci
+          else
+            echo "No lockfile found; skipping dependency install"
+          fi
+
+      - name: Build
+        if: ${{ inputs.build_command != '' }}
+        env:
+          BUILD_COMMAND: ${{ inputs.build_command }}
+        run: bash -euo pipefail -c "$BUILD_COMMAND"
+
+      - name: Deploy with Wrangler
+        env:
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_ID: ${{ secrets.INFISICAL_CLIENT_ID }}
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET: ${{ secrets.INFISICAL_CLIENT_SECRET }}
+          WORKER_DIR: ${{ inputs.worker_dir }}
+          WRANGLER_ARGS: ${{ inputs.wrangler_args }}
+          WRANGLER_SEND_METRICS: 'false'
+          npm_config_yes: 'true'
+        run: |
+          set -euo pipefail
+          INFISICAL_TOKEN="$(infisical login --method=universal-auth --silent --plain)"
+          if [ -z "$INFISICAL_TOKEN" ]; then
+            echo "::error::Infisical universal-auth login returned an empty token"
+            exit 1
+          fi
+          echo "::add-mask::$INFISICAL_TOKEN"
+          unset INFISICAL_UNIVERSAL_AUTH_CLIENT_ID INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET
+          export INFISICAL_TOKEN
+
+          infisical run --silent --env=prod --projectId=415970b9-4cd5-4554-a9f0-f91f3bb10b1b -- bash -euo pipefail -c '
+            cd "$WORKER_DIR"
+            if [ -n "${WRANGLER_ARGS:-}" ]; then
+              set -f
+              read -r -a args <<< "$WRANGLER_ARGS"
+              set +f
+              npx wrangler deploy "${args[@]}"
+            else
+              npx wrangler deploy
+            fi
+          '

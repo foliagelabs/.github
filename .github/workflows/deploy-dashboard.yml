@@ -1,0 +1,218 @@
+# Reusable workflow: rebuild and deploy the Foliage Labs dashboard (dashboard.foliagelabs.dev)
+# from foliagelabs/web + foliagelabs/foliage-engine + foliagelabs/seedbank.
+name: deploy-dashboard
+
+on:
+  workflow_call:
+    inputs:
+      web_ref:
+        description: 'Git ref of foliagelabs/web to deploy'
+        required: false
+        type: string
+        default: 'main'
+      foliage_ref:
+        description: 'Git ref of foliagelabs/foliage-engine for docs and coverage data'
+        required: false
+        type: string
+        default: 'main'
+      seedbank_ref:
+        description: 'Git ref of foliagelabs/seedbank for building the seed CLI'
+        required: false
+        type: string
+        default: 'main'
+      atlas_ref:
+        description: 'Git ref of foliagelabs/atlas for coverage apps.py (empty to skip)'
+        required: false
+        type: string
+        default: 'main'
+      run_check:
+        description: 'Verify dashboard.foliagelabs.dev through Cloudflare Access after deploy'
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      INFISICAL_CLIENT_ID:
+        description: 'Infisical Universal Auth client ID (read-only machine identity)'
+        required: true
+      INFISICAL_CLIENT_SECRET:
+        description: 'Infisical Universal Auth client secret'
+        required: true
+      FOLIAGE_REPO_READ_TOKEN:
+        description: 'Fine-grained PAT with Contents: Read on foliagelabs/web, foliage-engine, seedbank (and atlas)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dashboard
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout foliagelabs/web
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/web
+          ref: ${{ inputs.web_ref }}
+          path: web
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Checkout foliagelabs/foliage-engine (full history for coverage history.py)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/foliage-engine
+          ref: ${{ inputs.foliage_ref }}
+          path: foliage-engine
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Checkout foliagelabs/seedbank
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/seedbank
+          ref: ${{ inputs.seedbank_ref }}
+          path: seedbank
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Checkout foliagelabs/atlas (optional, for coverage apps.py)
+        if: ${{ inputs.atlas_ref != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/atlas
+          ref: ${{ inputs.atlas_ref }}
+          path: atlas
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Ensure origin/main ref exists for tools/coverage/apps.py
+        run: |
+          set -euo pipefail
+          for repo in web foliage-engine atlas; do
+            [ -d "$repo/.git" ] || continue
+            if ! git -C "$repo" show-ref --verify --quiet refs/remotes/origin/main; then
+              git -C "$repo" update-ref refs/remotes/origin/main HEAD
+            fi
+          done
+
+      - name: Restore cached seed CLI binary
+        id: seed-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/foliage-ci/seed
+          key: seed-cli-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('seedbank/cli/Cargo.lock', 'seedbank/cli/Cargo.toml', 'seedbank/cli/src/**') }}
+
+      - name: Build seed CLI on cache miss
+        if: steps.seed-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          cargo build --release --locked --manifest-path seedbank/cli/Cargo.toml
+          install -Dm755 seedbank/cli/target/release/seed "$HOME/.local/share/foliage-ci/seed/seed"
+
+      - name: Add seed CLI to PATH
+        run: |
+          set -euo pipefail
+          echo "$HOME/.local/share/foliage-ci/seed" >> "$GITHUB_PATH"
+          "$HOME/.local/share/foliage-ci/seed/seed" --version
+
+      - name: Install Infisical CLI (v0.46.1, SHA-256 verified)
+        run: |
+          set -euo pipefail
+          VERSION="0.46.1"
+          SHA256="375dc2128b547196cddd5559f3d44bf6de9a1f61ec351bd32e96c898eafba440"
+          ARCHIVE="$RUNNER_TEMP/cli_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$ARCHIVE" "https://github.com/Infisical/cli/releases/download/v${VERSION}/cli_${VERSION}_linux_amd64.tar.gz"
+          echo "${SHA256}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP/bin" infisical
+          chmod +x "$RUNNER_TEMP/bin/infisical"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/infisical" --version
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.30.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: |
+            web/pnpm-lock.yaml
+            foliage-engine/pnpm-lock.yaml
+
+      - name: Install Wrangler CLI
+        run: npm install --global wrangler@4
+
+      - name: Install pnpm workspace dependencies
+        run: |
+          set -euo pipefail
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir foliage-engine install --frozen-lockfile
+
+      - name: Cache Seedbank objects
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/seedbank
+          key: seedbank-cache-${{ runner.os }}-${{ hashFiles('foliage-engine/seed.lock', 'foliage-engine/seed/*.lock') }}
+          restore-keys: |
+            seedbank-cache-${{ runner.os }}-
+
+      - name: Cache coverage history and Natural Earth outlines
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            foliage-engine/out/coverage
+            foliage-engine/out/cache/naturalearth
+          key: dashboard-coverage-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            dashboard-coverage-cache-${{ runner.os }}-
+
+      - name: Fetch Seedbank locks and deploy dashboard
+        env:
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_ID: ${{ secrets.INFISICAL_CLIENT_ID }}
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET: ${{ secrets.INFISICAL_CLIENT_SECRET }}
+          RUN_CHECK: ${{ inputs.run_check }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          INFISICAL_TOKEN="$(infisical login --method=universal-auth --silent --plain)"
+          if [ -z "$INFISICAL_TOKEN" ]; then
+            echo "::error::Infisical universal-auth login returned an empty token"
+            exit 1
+          fi
+          echo "::add-mask::$INFISICAL_TOKEN"
+          unset INFISICAL_UNIVERSAL_AUTH_CLIENT_ID INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET
+          export INFISICAL_TOKEN
+
+          infisical run --silent --env=prod --projectId=415970b9-4cd5-4554-a9f0-f91f3bb10b1b -- bash -euo pipefail -c '
+            cd "$GITHUB_WORKSPACE/foliage-engine"
+            for lock in library.lock flora.lock trees.lock records.lock; do
+              if [ -f "seed.lock" ] || [ -f "seed/$lock" ]; then
+                echo "::group::seed get --lock seed/$lock"
+                seed get --lock "seed/$lock"
+                echo "::endgroup::"
+              fi
+            done
+
+            cd "$GITHUB_WORKSPACE/web"
+            args=()
+            if [ "${RUN_CHECK:-true}" != "true" ]; then
+              args+=(--no-check)
+            fi
+            FOLIAGE_DIR="$GITHUB_WORKSPACE/foliage-engine" node tools/site/deploy.mjs "${args[@]}"
+          '

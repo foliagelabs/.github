@@ -1,0 +1,142 @@
+# Reusable workflow: collect RunPod, Cloudflare, Meshy, PlanetScale, and Modal costs
+# via foliagelabs/foliage-engine tools/costs/collect.py and post to dashboard D1.
+name: collect-costs
+
+on:
+  workflow_call:
+    inputs:
+      foliage_ref:
+        description: 'Git ref of foliagelabs/foliage-engine to run tools/costs/collect.py from'
+        required: false
+        type: string
+        default: 'main'
+      seedbank_ref:
+        description: 'Git ref of foliagelabs/seedbank for building the seed CLI (needed by ledgers.load)'
+        required: false
+        type: string
+        default: 'main'
+      since:
+        description: 'Optional YYYY-MM-DD override passed to --since (default: 3 days ago)'
+        required: false
+        type: string
+        default: ''
+      dry_run:
+        description: 'Pass --dry-run to collect.py (do not post to dashboard D1)'
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      INFISICAL_CLIENT_ID:
+        description: 'Infisical Universal Auth client ID (read-only machine identity)'
+        required: true
+      INFISICAL_CLIENT_SECRET:
+        description: 'Infisical Universal Auth client secret'
+        required: true
+      FOLIAGE_REPO_READ_TOKEN:
+        description: 'Fine-grained PAT with Contents: Read on foliagelabs/foliage-engine and seedbank'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-costs
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout foliagelabs/foliage-engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/foliage-engine
+          ref: ${{ inputs.foliage_ref }}
+          path: foliage-engine
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Checkout foliagelabs/seedbank
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foliagelabs/seedbank
+          ref: ${{ inputs.seedbank_ref }}
+          path: seedbank
+          token: ${{ secrets.FOLIAGE_REPO_READ_TOKEN }}
+          lfs: false
+          persist-credentials: false
+
+      - name: Restore cached seed CLI binary
+        id: seed-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/foliage-ci/seed
+          key: seed-cli-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('seedbank/cli/Cargo.lock', 'seedbank/cli/Cargo.toml', 'seedbank/cli/src/**') }}
+
+      - name: Build seed CLI on cache miss
+        if: steps.seed-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          cargo build --release --locked --manifest-path seedbank/cli/Cargo.toml
+          install -Dm755 seedbank/cli/target/release/seed "$HOME/.local/share/foliage-ci/seed/seed"
+
+      - name: Add seed CLI to PATH
+        run: |
+          set -euo pipefail
+          echo "$HOME/.local/share/foliage-ci/seed" >> "$GITHUB_PATH"
+          "$HOME/.local/share/foliage-ci/seed/seed" --version
+
+      - name: Cache Seedbank objects
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/seedbank
+          key: seedbank-costs-${{ runner.os }}-${{ hashFiles('foliage-engine/seed.lock', 'foliage-engine/seed/records.lock') }}
+          restore-keys: |
+            seedbank-costs-${{ runner.os }}-
+
+      - name: Install Infisical CLI (v0.46.1, SHA-256 verified)
+        run: |
+          set -euo pipefail
+          VERSION="0.46.1"
+          SHA256="375dc2128b547196cddd5559f3d44bf6de9a1f61ec351bd32e96c898eafba440"
+          ARCHIVE="$RUNNER_TEMP/cli_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$ARCHIVE" "https://github.com/Infisical/cli/releases/download/v${VERSION}/cli_${VERSION}_linux_amd64.tar.gz"
+          echo "${SHA256}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP/bin" infisical
+          chmod +x "$RUNNER_TEMP/bin/infisical"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/infisical" --version
+
+      - name: Run tools/costs/collect.py
+        env:
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_ID: ${{ secrets.INFISICAL_CLIENT_ID }}
+          INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET: ${{ secrets.INFISICAL_CLIENT_SECRET }}
+          SINCE: ${{ inputs.since }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          INFISICAL_TOKEN="$(infisical login --method=universal-auth --silent --plain)"
+          if [ -z "$INFISICAL_TOKEN" ]; then
+            echo "::error::Infisical universal-auth login returned an empty token"
+            exit 1
+          fi
+          echo "::add-mask::$INFISICAL_TOKEN"
+          unset INFISICAL_UNIVERSAL_AUTH_CLIENT_ID INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET
+          export INFISICAL_TOKEN
+
+          infisical run --silent --env=prod --projectId=415970b9-4cd5-4554-a9f0-f91f3bb10b1b -- bash -euo pipefail -c '
+            cd "$GITHUB_WORKSPACE/foliage-engine"
+            args=()
+            if [ -n "${SINCE:-}" ]; then
+              args+=(--since "$SINCE")
+            fi
+            if [ "${DRY_RUN:-false}" = "true" ]; then
+              args+=(--dry-run)
+            fi
+            python3 tools/costs/collect.py "${args[@]}"
+          '
